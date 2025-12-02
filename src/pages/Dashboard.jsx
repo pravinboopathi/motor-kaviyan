@@ -1,64 +1,111 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Zap, Activity, ArrowRight, Server, Cpu, Wifi, Settings } from 'lucide-react';
 
 const Dashboard = () => {
+    const systemMetrics = [
+        { label: "System Status", value: "Online", icon: <Wifi className="w-4 h-4 text-green-500" />, status: "bg-green-500/10 text-green-500" },
+        { label: "Active Nodes", value: "12", icon: <Server className="w-4 h-4 text-blue-500" />, status: "bg-blue-500/10 text-blue-500" },
+        { label: "CPU Load", value: "24%", icon: <Cpu className="w-4 h-4 text-purple-500" />, status: "bg-purple-500/10 text-purple-500" },
+        { label: "Version", value: "v2.4.0", icon: <Settings className="w-4 h-4 text-slate-500" />, status: "bg-slate-500/10 text-slate-500" },
+    ];
+
     return (
-        <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center p-4 gap-8">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6 }}
-                className="text-center p-12 rounded-3xl bg-neutral-900/30 backdrop-blur-md border border-white/10 shadow-[0_0_50px_-12px_rgba(255,255,255,0.1)] relative overflow-hidden w-full max-w-3xl"
-            >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
-
-                <motion.h1
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                    className="text-4xl md:text-6xl font-bold text-white mb-6"
-                >
-                    Welcome Admin
-                </motion.h1>
-
+        <div className="min-h-screen bg-slate-50 pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto">
+                {/* Header Section */}
                 <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: "100%" }}
-                    transition={{ delay: 0.5, duration: 0.8 }}
-                    className="h-1 bg-white mx-auto mb-6 max-w-xs"
-                ></motion.div>
-
-                <motion.p
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.4, duration: 0.8 }}
-                    className="text-xl text-gray-300 tracking-wide"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="mb-12"
                 >
-                    SWADSHI DRIVE Dashboard
-                </motion.p>
-            </motion.div>
+                    <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                        Control Center
+                    </h1>
+                    <p className="text-slate-600">
+                        Welcome back, Admin. System is running optimally.
+                    </p>
+                </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
-                {/* Try the Motor Card */}
-                <a href="/swadeshi-drive---sih/index.html" class="dashboard-card block h-full">
-                    <div className="h-full p-8 rounded-2xl bg-[#141414]/90 backdrop-blur-sm border border-white/5 text-center flex flex-col items-center justify-center hover:shadow-[0_0_20px_rgba(0,0,0,0.6)] hover:scale-105 transition-all duration-300 cursor-pointer">
-                        <h2 className="text-2xl font-bold text-white mb-4">Try the Motor</h2>
-                        <p className="text-gray-300">
-                            Interactive test bench to tune motor inputs and visualize performance.
-                        </p>
-                    </div>
-                </a>
+                {/* System Metrics Grid */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                    {systemMetrics.map((metric, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between"
+                        >
+                            <div>
+                                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">{metric.label}</p>
+                                <p className="text-lg font-bold text-slate-900">{metric.value}</p>
+                            </div>
+                            <div className={`p-2 rounded-lg ${metric.status}`}>
+                                {metric.icon}
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
 
-                {/* Motor Comparison Card */}
-                <Link to="/comparison" className="block h-full">
-                    <div className="h-full p-8 rounded-2xl bg-[#141414]/90 backdrop-blur-sm border border-white/5 text-center flex flex-col items-center justify-center hover:shadow-[0_0_20px_rgba(0,0,0,0.6)] hover:scale-105 transition-all duration-300 cursor-pointer">
-                        <h2 className="text-2xl font-bold text-white mb-4">Motor Comparison</h2>
-                        <p className="text-gray-300">
-                            Compare PMSM vs FA-SynRM motors with detailed animations and data.
-                        </p>
-                    </div>
-                </Link>
+                {/* Main Actions Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Launch Simulation Card */}
+                    <Link to="/simulation" className="block group h-full">
+                        <motion.div
+                            whileHover={{ y: -5 }}
+                            className="h-full bg-white rounded-2xl p-8 border border-slate-200 shadow-lg hover:shadow-xl hover:border-blue-500 transition-all duration-300 relative overflow-hidden"
+                        >
+                            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <Zap className="w-32 h-32 text-blue-600" />
+                            </div>
+                            
+                            <div className="relative z-10">
+                                <div className="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-600/30 group-hover:scale-110 transition-transform duration-300">
+                                    <Zap className="w-7 h-7" />
+                                </div>
+                                
+                                <h2 className="text-2xl font-bold text-slate-900 mb-3">Launch Simulation</h2>
+                                <p className="text-slate-600 mb-8 leading-relaxed max-w-sm">
+                                    Access the real-time motor simulation environment. Configure parameters, visualize torque-speed characteristics, and analyze efficiency.
+                                </p>
+                                
+                                <span className="inline-flex items-center text-blue-600 font-bold group-hover:translate-x-2 transition-transform">
+                                    Start Session <ArrowRight className="ml-2 w-5 h-5" />
+                                </span>
+                            </div>
+                        </motion.div>
+                    </Link>
+
+                    {/* Compare Technology Card */}
+                    <Link to="/comparison" className="block group h-full">
+                        <motion.div
+                            whileHover={{ y: -5 }}
+                            className="h-full bg-white rounded-2xl p-8 border border-slate-200 shadow-lg hover:shadow-xl hover:border-emerald-500 transition-all duration-300 relative overflow-hidden"
+                        >
+                            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <Activity className="w-32 h-32 text-emerald-600" />
+                            </div>
+                            
+                            <div className="relative z-10">
+                                <div className="w-14 h-14 bg-emerald-600 rounded-xl flex items-center justify-center text-white mb-6 shadow-lg shadow-emerald-600/30 group-hover:scale-110 transition-transform duration-300">
+                                    <Activity className="w-7 h-7" />
+                                </div>
+                                
+                                <h2 className="text-2xl font-bold text-slate-900 mb-3">Comparative Analysis</h2>
+                                <p className="text-slate-600 mb-8 leading-relaxed max-w-sm">
+                                    View detailed technical comparisons between Swadeshi Drive FA-SynRM technology and conventional PMSM motors.
+                                </p>
+                                
+                                <span className="inline-flex items-center text-emerald-600 font-bold group-hover:translate-x-2 transition-transform">
+                                    View Reports <ArrowRight className="ml-2 w-5 h-5" />
+                                </span>
+                            </div>
+                        </motion.div>
+                    </Link>
+                </div>
             </div>
         </div>
     );

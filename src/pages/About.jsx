@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram } from 'react-icons/fa';
+import { Mail, Linkedin, Github } from 'lucide-react';
 import kaviyanImg from '../assets/kaviyan.jpg';
 import kavinImg from '../assets/kavin.jpg';
 
@@ -8,74 +8,44 @@ const teamMembers = [
     {
         name: 'Meeth',
         role: 'Team Leader',
-        description: 'Leading the team with vision and strategy for smart mobility solutions.',
+        description: 'Visionary leadership driving smart mobility solutions.',
         image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop',
-        socials: {
-            facebook: '#',
-            twitter: '#',
-            linkedin: '#',
-            instagram: '#'
-        }
+        linkedin: '#',
     },
     {
         name: 'Samrutha',
         role: 'Research Lead',
-        description: 'Expert in data analysis and future mobility trends.',
+        description: 'Expert analysis of future mobility trends and data.',
         image: '/team/samrutha.jpg',
-        socials: {
-            facebook: 'https://www.facebook.com/share/1BbVUR36zS/',
-            twitter: '#',
-            linkedin: 'https://www.linkedin.com/in/samrutha26?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
-            instagram: 'https://www.instagram.com/___.samrutha?utm_source=qr&igsh=aHA4dDJtYncybHow'
-        }
+        linkedin: 'https://www.linkedin.com/in/samrutha26',
     },
     {
         name: 'Kaviyan',
-        role: 'Web Developer & Data Analyst',
-        description: 'Passionate full-stack developer with experience in React, Tailwind CSS, and modern web technologies.',
+        role: 'Web Developer',
+        description: 'Full-stack engineering with modern technologies.',
         image: kaviyanImg,
-        socials: {
-            facebook: 'https://www.facebook.com/share/16vmEhsqq8/',
-            twitter: 'https://x.com/s_kaviyan22674?t=kJ9WDH7O1AubHI5ki4vrWg&s=09',
-            linkedin: 'https://www.linkedin.com/in/kaviyan-s',
-            instagram: 'https://www.instagram.com/____kaviyan____?igsh=MWNmMzdlbnhxcXQxdg=='
-        }
+        linkedin: 'https://www.linkedin.com/in/kaviyan-s',
     },
     {
         name: 'Kavin Raj',
         role: 'ML Engineer',
-        description: 'Developing intelligent models and data-driven solutions with a passion for AI and machine learning.',
+        description: 'Architecting intelligent data-driven models.',
         image: kavinImg,
-        socials: {
-            facebook: '#',
-            twitter: '#',
-            linkedin: '#',
-            instagram: '#'
-        }
+        linkedin: '#',
     },
     {
-        name: 'chendur',
+        name: 'Chendur',
         role: 'UI Designer',
-        description: 'Crafting intuitive and beautiful user interfaces.',
+        description: 'Crafting intuitive, elegant user interfaces.',
         image: '/team/chendur.jpg',
-        socials: {
-            facebook: 'https://www.facebook.com/share/17PZCwGSMT/?mibextid=wwXIfr',
-            twitter: '#',
-            linkedin: 'https://www.linkedin.com/in/chendur-manogaran-ba0ba2391?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
-            instagram: 'https://www.instagram.com/chendur_manogaran?igsh=ZmQ1N2x4a2Z1djdi&utm_source=qr'
-        }
+        linkedin: 'https://www.linkedin.com/in/chendur-manogaran-ba0ba2391',
     },
     {
         name: 'Dhivya Shree',
         role: 'Hardware Designer',
-        description: 'Designing efficient and durable hardware components.',
+        description: 'Designing efficient, durable systems.',
         image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop',
-        socials: {
-            facebook: '#',
-            twitter: '#',
-            linkedin: '#',
-            instagram: '#'
-        }
+        linkedin: '#',
     },
 ];
 
@@ -85,68 +55,65 @@ const About = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="min-h-screen h-auto p-8 max-w-7xl mx-auto overflow-visible"
+            className="min-h-screen bg-white pt-16"
         >
-            <motion.h2
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-4xl font-bold text-center mb-16 text-white"
-            >
-                Meet Our Team
-            </motion.h2>
+            {/* Header */}
+            <div className="py-16 border-b border-gray-200">
+                <div className="max-w-6xl mx-auto px-6 text-center">
+                    <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        OUR TEAM
+                    </h1>
+                    <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                        A multidisciplinary team committed to redefining sustainable mobility
+                    </p>
+                </div>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
-                {teamMembers.map((member, index) => (
-                    <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 + 0.3, ease: "easeOut" }}
-                        whileHover={{
-                            y: -10,
-                            boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
-                        }}
-                        className="bg-neutral-900/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-white/10 hover:shadow-blue-500/10 hover:border-blue-500/30 transition-all duration-300 flex flex-col items-center text-center group relative overflow-hidden"
-                    >
-                        {/* Role Badge */}
-                        <div className="absolute top-4 right-4 bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full text-xs font-semibold border border-blue-500/20">
-                            {member.role}
-                        </div>
+            {/* Team Grid */}
+            <div className="py-20">
+                <div className="max-w-6xl mx-auto px-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {teamMembers.map((member, index) => (
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                className="border border-gray-200 rounded-sm p-6 hover:border-[#0066cc] transition-colors"
+                            >
+                                {/* Image */}
+                                <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-gray-200 mx-auto">
+                                    <img 
+                                        src={member.image} 
+                                        alt={member.name} 
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
 
-                        {/* Profile Image */}
-                        <div className="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-neutral-800 shadow-md group-hover:border-blue-500/50 transition-colors duration-300 mt-4">
-                            <img
-                                src={member.image}
-                                alt={member.name}
-                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110"
-                            />
-                        </div>
+                                {/* Info */}
+                                <div className="text-center">
+                                    <h3 className="text-lg font-bold text-gray-900 mb-1">
+                                        {member.name}
+                                    </h3>
+                                    <p className="text-sm text-[#0066cc] mb-3 font-medium">
+                                        {member.role}
+                                    </p>
+                                    <p className="text-sm text-gray-600 mb-4">
+                                        {member.description}
+                                    </p>
 
-                        {/* Content */}
-                        <h3 className="text-2xl font-bold text-white mb-1">{member.name}</h3>
-                        <p className="text-gray-500 mb-6 text-sm leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
-                            {member.description}
-                        </p>
-
-                        {/* Social Icons */}
-                        <div className="flex space-x-4 mt-auto">
-                            <a href={member.socials.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-500 transition-colors duration-300 p-2 rounded-full hover:bg-white/10">
-                                <FaFacebookF className="w-4 h-4" />
-                            </a>
-                            <a href={member.socials.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-sky-400 transition-colors duration-300 p-2 rounded-full hover:bg-white/10">
-                                <FaTwitter className="w-4 h-4" />
-                            </a>
-                            <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-600 transition-colors duration-300 p-2 rounded-full hover:bg-white/10">
-                                <FaLinkedinIn className="w-4 h-4" />
-                            </a>
-                            <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-pink-500 transition-colors duration-300 p-2 rounded-full hover:bg-white/10">
-                                <FaInstagram className="w-4 h-4" />
-                            </a>
-                        </div>
-                    </motion.div>
-                ))}
+                                    {/* Social */}
+                                    <div className="flex justify-center gap-2">
+                                        <a href={member.linkedin} className="text-gray-400 hover:text-[#0066cc] transition-colors">
+                                            <Linkedin size={16} />
+                                        </a>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
             </div>
         </motion.div>
     );

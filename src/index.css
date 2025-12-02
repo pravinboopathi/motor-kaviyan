@@ -1,16 +1,69 @@
 @import "tailwindcss";
 
-
-
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
   font-weight: 400;
 
-  color-scheme: dark;
-  color: rgba(255, 255, 255, 0.9);
-  background-color: #000000;
-  /* Pure black */
+  color-scheme: light;
+
+  /* Premium Modern Color Palette - Magless Drive Theme */
+  --bg-primary: #F5F5F5;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-gradient-hero: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 100%);
+  --bg-gradient-card: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A5568;
+  --text-tertiary: #718096;
+
+  /* Primary Blue Palette - Subtle Professional Blue */
+  --primary-blue: #0066cc;
+  --primary-blue-dark: #0052a3;
+  --primary-blue-light: #0080ff;
+  --primary-blue-dim: rgba(0, 102, 204, 0.1);
+
+  /* Secondary Teal Palette */
+  --accent-teal: #0D9488;
+  --accent-teal-dark: #0F766E;
+  --accent-teal-light: #14B8A6;
+  --accent-teal-dim: rgba(13, 148, 136, 0.1);
+
+  /* Tertiary Purple Palette */
+  --accent-purple: #7C3AED;
+  --accent-purple-dark: #6D28D9;
+  --accent-purple-light: #8B5CF6;
+  --accent-purple-dim: rgba(124, 58, 237, 0.1);
+
+  /* Utility Colors */
+  --accent-success: #10B981;
+  --accent-warning: #F59E0B;
+  --accent-error: #EF4444;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --gradient-secondary: linear-gradient(135deg, #0D9488 0%, #2563EB 100%);
+  --gradient-accent: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+  --gradient-subtle: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 50%, #ECFDF5 100%);
+
+  /* Borders */
+  --border-subtle: #E2E8F0;
+  --border-medium: #CBD5E1;
+  --border-strong: #94A3B8;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-blue: 0 8px 16px -4px rgba(37, 99, 235, 0.25);
+  --shadow-teal: 0 8px 16px -4px rgba(13, 148, 136, 0.25);
+  --shadow-purple: 0 8px 16px -4px rgba(124, 58, 237, 0.25);
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -25,15 +78,288 @@ body {
   min-width: 320px;
   min-height: 100vh;
   width: 100%;
+  background-color: var(--bg-primary);
+  overflow-x: hidden;
 }
 
 #root {
   width: 100%;
   margin: 0 auto;
   text-align: center;
+  isolation: isolate;
 }
 
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+  border-radius: 5px;
+  border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-blue-dark) 0%, var(--accent-purple-dark) 100%);
+}
+
+/* Typography Refinements */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.02em;
+  /* Tighter tracking for headings */
+}
+
+/* Engineering / Tech Utilities */
+.tech-card {
+  background: white;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+  border-color: var(--primary-blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.data-grid-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-grid-table th {
+  background: #0F172A;
+  /* Slate 900 */
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--primary-blue);
+}
+
+.data-grid-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: #334155;
+  /* Slate 700 */
+}
+
+.data-grid-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-grid-table tr:nth-child(even) {
+  background-color: #F8FAFC;
+  /* Slate 50 */
+}
+
+.data-grid-table tr:hover {
+  background-color: #EFF6FF;
+  /* Blue 50 */
+}
+
+/* Highlight Text Utility */
+.highlight-text {
+  color: var(--primary-blue);
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.1);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25em;
+}
+
+/* Glass Dark Panel (for Simulation/Dashboard) */
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.4s ease-out forwards;
+}
+
+/* Utility Classes for Cards and Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  border-radius: 16px;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Premium Card Effects */
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated Gradient Background */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+/* Blueprint / Technical Grid Background */
+.blueprint-bg {
+  background-color: #F5F5F5;
+  background-image:
+    linear-gradient(rgba(0, 153, 204, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 153, 204, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  position: relative;
+}
+
+.blueprint-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 153, 204, 0.08) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(0, 153, 204, 0.08) 2px, transparent 2px);
+  background-size: 150px 150px;
+  pointer-events: none;
+}
+
+/* Technical Schematic Lines */
+.tech-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cpath d='M100,500 L900,500 M500,100 L500,900' stroke='%230099CC' stroke-width='2' fill='none'/%3E%3Ccircle cx='500' cy='500' r='200' stroke='%230099CC' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='500' cy='500' r='100' stroke='%230099CC' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* Badge/Label Component */
+.tech-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 153, 204, 0.12);
+  border: 1px solid rgba(0, 153, 204, 0.3);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary-blue-dark);
+}
+
+/* Modern CTA Buttons - Professional Minimal Style */
+.btn-primary-modern {
+  background: var(--primary-blue);
+  color: white;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 0.125rem;
+  border: none;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.btn-primary-modern:hover {
+  background: var(--primary-blue-dark);
+}
+
+.btn-secondary-modern {
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 0.125rem;
+  border: 2px solid var(--border-medium);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary-modern:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
 }
